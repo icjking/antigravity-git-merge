@@ -1,0 +1,151 @@
+<div align="center">
+
+<img src="resources/icon.png" alt="Antigravity Git Merge 图标" width="84" />
+
+# Antigravity Git Merge
+
+**为 Antigravity IDE、VS Code、Cursor、Windsurf 及所有 VS Code 衍生编辑器打造的 WebStorm / JetBrains 风格三栏 Git 冲突合并插件。**
+
+[English](./README.md) | 简体中文
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-3574F0.svg)](./LICENSE)
+[![VS Code Engine](https://img.shields.io/badge/VS%20Code%20Engine-%5E1.90.0-blue.svg)](https://code.visualstudio.com/)
+[![Offline VSIX](https://img.shields.io/badge/Package-100%25%20%E7%BA%AF%E7%A6%BB%E7%BA%BF%20VSIX-57965c.svg)](https://github.com/icjking/antigravity-git-merge)
+
+</div>
+
+---
+
+## 适用编辑器（所有 VS Code 类型 IDE 通用）
+
+本插件基于标准 VS Code Extension API（`engines.vscode: ^1.90.0`）开发，**不仅限于 Antigravity IDE，所有基于 VS Code 内核的编辑器均可直接安装使用**：
+
+- **Antigravity IDE**
+- **Visual Studio Code（VS Code）**
+- **Cursor**
+- **Windsurf**
+- **Trae**
+- **VSCodium / Code - OSS / Gitpod / code-server**
+
+> 打包后的 `.vsix` 仅约 **600 KB**，100% 离线自包含（零外部 CDN 脚本与字体依赖），在企业内网和受限网络环境下也可稳定运行。
+
+---
+
+## 界面预览
+
+### Conflicts 冲突总览
+1:1 还原 WebStorm Darcula 深色视觉：清晰展示当前合并分支方向、`Yours` / `Theirs` 状态、可折叠的 `Unresolved` / `Resolved` 分组、一键 `Resolve All Simple Conflicts` 与 `Accept and Finish` 收尾闭环。
+
+![Conflicts 冲突总览](docs/images/conflicts.png)
+
+### Merge Revisions 三栏合并编辑器
+左（`Yours` 只读）— 中（`Result` 可编辑）— 右（`Theirs` 只读）并排布局，内置 CodeMirror 6 编辑器、随滚动实时重绘的 SVG 贝塞尔连接带、`>>` / `<<` / `×` 逐块合并控制、词级行内差异高亮、三栏锚点同步滚动与右侧概览标尺。
+
+![Merge Revisions 三栏合并编辑器](docs/images/merge-revisions.png)
+
+---
+
+## 核心特性
+
+- **真正的 Git 三阶段基准合并（`:1:` / `:2:` / `:3:`）**：直接从 Git 暂存区读取 `Base`、`Ours`、`Theirs` 三方内容，而不只是解析工作区 `<<<<<<<` 文本标记（若索引阶段缺失也会自动降级解析冲突标记）。
+- **完整 Git 冲突处理闭环**：全面支持 `git merge`、`git rebase`、`git cherry-pick`、`git revert`、`git stash apply/pop`：
+  - **Rebase 语义自动对齐**：在 `git rebase` 场景下自动对调阶段，确保左栏始终显示**你的提交（Yours）**、右栏始终显示**目标分支（Theirs）**，与 WebStorm 习惯完全一致。
+  - **非交互一键收尾**：全部冲突解决后点击 `Accept and Finish`，自动完成 `rebase --continue`、`cherry-pick --continue`、`revert --continue` 或引导提交 Merge Commit，杜绝因唤起默认终端编辑器导致卡死。
+- **高保真 WebStorm 三栏合并体验**：
+  - 两侧缝隙通过 `requestAnimationFrame` 实时绘制平滑 **SVG 三次贝塞尔曲线色带**。
+  - **双向叠加合并**：面对同一冲突块，先点 `>>` 应用左侧后，右侧 `<<` 仍可继续点击将右侧内容追加至左侧下方（先右后左同理），或点击 `×` 忽略对应侧。
+  - 顶部工具栏完整提供：上/下一处变更与冲突导航（`F7` / `Shift+F7` / `Alt+↑↓`）、`Apply non-conflicting changes: Left | All | Right`、魔棒 `Resolve Simple Conflicts`、统一撤销/重做（`Cmd/Ctrl+Z`）、`Reset to Base`、实时变更/冲突计数，以及 `Ignore Whitespace` / `Soft Wraps` / `Show Line Numbers` / `Synchronize Scrolling` 设置。
+  - 顶部支持点击 `Show Details` 查看双侧提交哈希/作者/时间/提交说明，支持行尾符差异标红提示与 `LF` / `CRLF` 一键切换。
+- **绝不静默丢代码的安全底线**：
+  - `Resolve Simple Conflicts` 与 `Resolve All Simple Conflicts` 严格仅处理非冲突改动、纯空白/换行差异以及忽略空白后双侧等价的块，绝不对真实语义冲突做猜测性覆盖。
+  - 批量点击 `Resolve All Simple Conflicts` 时，仅自动解决并暂存剩余 0 冲突的文件；仍有真实冲突的文件保持工作区原样不动，留待人工合并。
+- **已解决文件支持随时重开复核与重并**：在执行 `git add` / `git rm` 前自动保存三阶段 blob OID 快照至 `workspaceState`，即便关闭面板或重启 IDE，也可在 `Resolved` 分组中双击重新打开三栏合并页查看或修改重并。
+- **防丢稿与外部修改校验**：编辑期间自动防抖持久化草稿（支持 `Cmd/Ctrl+S` 手动存草稿），误关标签页不丢进度；点击 `Save and Close` 写入磁盘后若被外部编辑器修改，重开时会通过 SHA-256 校验弹出选择框避免覆盖。
+- **无损编码与特殊冲突处理**：全程使用原始 `Buffer` 读写，无损保留 UTF-8、UTF-8 BOM、UTF-16 LE/BE BOM 及企业旧项目常见的 GBK / GB18030 文件；完整兼容中文/空格路径、`UD`/`DU`/`DD` 删除冲突与二进制冲突选择弹窗。
+- **多语言 Darcula 语法高亮**：内置 CodeMirror 6 高亮，原生覆盖 Vue、JS/JSX、TS/TSX、HTML、CSS/SCSS/Less、JSON、Markdown、XML、YAML、Python、Java、Go、Rust、SQL，并支持中文输入法（IME）流畅编辑。
+
+---
+
+## 安装方式
+
+### 方式一：命令行安装 `.vsix`（推荐）
+
+从 [Releases](https://github.com/icjking/antigravity-git-merge/releases) 下载最新的 `antigravity-git-merge-*.vsix`（或按下方说明从源码构建），按你使用的编辑器执行对应命令即可：
+
+```bash
+# Antigravity IDE (macOS)
+"/Applications/Antigravity IDE.app/Contents/Resources/app/bin/antigravity-ide" --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Visual Studio Code
+code --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Cursor
+cursor --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Windsurf
+windsurf --install-extension antigravity-git-merge-0.1.0.vsix
+```
+
+### 方式二：在任意 VS Code 类型 IDE 界面内图形化安装
+
+1. 打开左侧 **扩展（Extensions）** 面板（`Cmd+Shift+X` / `Ctrl+Shift+X`）。
+2. 点击扩展面板右上角的 **`...`**（视图和更多操作）菜单。
+3. 选择 **从 VSIX 安装...（Install from VSIX...）**，选中 `antigravity-git-merge-0.1.0.vsix`。
+4. 按 `Cmd+Shift+P` / `Ctrl+Shift+P` 输入 **`Reload Window`（重新加载窗口）** 完成加载。
+
+---
+
+## 使用说明与快捷键
+
+### 打开入口
+- **自动检测提醒**：当工作区 Git 仓库出现冲突时，左下角状态栏自动显示 **`N Conflicts`** 高亮徽章并弹出单次提示通知，点击即可打开 **Conflicts** 总览页。
+- **源代码管理（SCM）**：点击 SCM 面板右上角的合并图标，或右键冲突文件选择 `Resolve with WebStorm-Style Merge` / `Accept Yours` / `Accept Theirs`。
+- **编辑器标题栏**：当前打开的文件存在未合并冲突时，编辑器右上角自动出现快速合并按钮。
+- **命令面板**：执行 `Antigravity Git Merge: Open Conflicts` 或 `Antigravity Git Merge: Resolve with WebStorm-Style Merge`。
+
+### 三栏合并器快捷键
+
+| 快捷键 | 功能 |
+| :--- | :--- |
+| `F7` / `Alt + ↓` | 下一处变更 |
+| `Shift + F7` / `Alt + ↑` | 上一处变更 |
+| `Alt + Shift + ↓` | 下一处冲突 |
+| `Alt + Shift + ↑` | 上一处冲突 |
+| `Cmd/Ctrl + Z` | 撤销（含合并块操作与手工编辑） |
+| `Cmd/Ctrl + Shift + Z` / `Ctrl + Y` | 重做 |
+| `Cmd/Ctrl + S` | 保存合并草稿 |
+| `Cmd/Ctrl + F` | 当前栏内查找 |
+
+### 可选配置项
+
+- `antigravityGitMerge.autoAdvanceNextConflict`（默认 `false`）：点击 **Apply Changes** 后自动跳转到下一个未解决的冲突文件。
+
+---
+
+## 本地开发与从源码构建
+
+环境要求：**Node.js >= 20**、**Git**。
+
+```bash
+git clone https://github.com/icjking/antigravity-git-merge.git
+cd antigravity-git-merge
+npm install
+
+# 运行全部单元测试与真实 Git 场景集成测试
+npm test
+
+# TypeScript 类型检查（Extension Host + Webview）
+npm run typecheck
+
+# 构建生产产物（dist/extension.js 与 dist/webview/）
+npm run build
+
+# 打包离线 .vsix 安装包
+npm run package
+```
+
+---
+
+## 开源协议
+
+[MIT](./LICENSE) © icjking

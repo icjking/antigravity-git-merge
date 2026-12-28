@@ -1,0 +1,151 @@
+<div align="center">
+
+<img src="resources/icon.png" alt="Antigravity Git Merge Icon" width="84" />
+
+# Antigravity Git Merge
+
+**WebStorm / JetBrains-style 3-way Git merge conflict resolver for Antigravity IDE, VS Code, Cursor, Windsurf, and all VS Code-compatible editors.**
+
+English | [简体中文](./README.zh-CN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-3574F0.svg)](./LICENSE)
+[![VS Code Engine](https://img.shields.io/badge/VS%20Code%20Engine-%5E1.90.0-blue.svg)](https://code.visualstudio.com/)
+[![Offline VSIX](https://img.shields.io/badge/Package-100%25%20Offline%20VSIX-57965c.svg)](https://github.com/icjking/antigravity-git-merge)
+
+</div>
+
+---
+
+## Compatible Editors (All VS Code-Based IDEs)
+
+Built on the standard VS Code Extension API (`engines.vscode: ^1.90.0`), **Antigravity Git Merge** works seamlessly across **all VS Code-compatible editors and forks**, including:
+
+- **Antigravity IDE**
+- **Visual Studio Code (VS Code)**
+- **Cursor**
+- **Windsurf**
+- **Trae**
+- **VSCodium / Code - OSS / Gitpod / code-server**
+
+> No external runtime dependencies, no CDN requests — the packaged `.vsix` (~600 KB) is 100% self-contained and works in air-gapped or enterprise intranet environments.
+
+---
+
+## Screenshots
+
+### Conflicts Overview
+JetBrains Darcula-styled conflict manager showing branch direction, `Yours` / `Theirs` change statuses, collapsible `Unresolved` / `Resolved` groups, one-click `Resolve All Simple Conflicts`, and `Accept and Finish`.
+
+![Conflicts Overview](docs/images/conflicts.png)
+
+### 3-Way Merge Revisions Editor
+Side-by-side **Left (`Yours`) — Center (`Result`, editable) — Right (`Theirs`)** CodeMirror 6 panes with live SVG Bezier connectors, `>>` / `<<` / `×` per-hunk actions, word-level diff highlights, synchronized scrolling, and overview ruler.
+
+![3-Way Merge Revisions Editor](docs/images/merge-revisions.png)
+
+---
+
+## Key Features
+
+- **True 3-Way Git Stage Merge (`:1:` / `:2:` / `:3:`)**: Reads `Base`, `Ours`, and `Theirs` directly from the Git index rather than relying solely on `<<<<<<<` working-tree markers (with automatic marker-parsing fallback when index stages are unavailable).
+- **Full Git Conflict Lifecycle**: Supports `git merge`, `git rebase`, `git cherry-pick`, `git revert`, and `git stash apply/pop`:
+  - **Automatic Rebase Semantics**: Automatically aligns `:3:` as **Yours** (Left) and `:2:` as **Theirs** (Right) during `git rebase`, just like WebStorm.
+  - **Non-Interactive Finish**: `Accept and Finish` triggers `rebase --continue`, `cherry-pick --continue`, `revert --continue`, or guides merge commit completion without editor hangs.
+- **WebStorm-Style 3-Pane Merge Revisions**:
+  - Live `requestAnimationFrame`-synced **SVG cubic Bezier ribbon connectors** bridging Left↔Center and Center↔Right.
+  - **Bidirectional Conflict Stacking**: Apply Left (`>>`) then Right (`<<`) — or Right then Left — to append both sides cleanly, or dismiss (`×`) either side.
+  - Top toolbar: Previous/Next Change & Conflict navigation (`F7` / `Shift+F7` / `Alt+↑↓`), `Apply non-conflicting changes: Left | All | Right`, Magic Wand (`Resolve Simple Conflicts`), unified `Undo`/`Redo` (`Cmd/Ctrl+Z`), `Reset to Base`, live `changes / conflicts` counter, and `Ignore Whitespace` / `Soft Wraps` / `Show Line Numbers` / `Synchronize Scrolling` settings.
+  - Commit metadata `Show Details` strip and clickable `LF` / `CRLF` line-ending control.
+- **Zero Silent Code Loss**:
+  - `Resolve Simple Conflicts` and `Resolve All Simple Conflicts` only resolve non-conflicting hunks, whitespace/EOL-only diffs, and whitespace-equivalent edits — real semantic conflicts are always kept for manual review.
+  - Files with remaining real conflicts are left untouched on disk during batch `Resolve All Simple Conflicts`.
+- **Re-Inspect & Re-Merge Resolved Files**: Captures pre-stage blob OID snapshots before `git add` / `git rm`, allowing you to reopen any file in the `Resolved` group even after closing panels or reloading the IDE.
+- **Auto-Draft Protection & External Edit Detection**: Auto-saves unsaved progress into `workspaceState` (`Cmd/Ctrl+S` manual draft save), and detects external disk changes after `Save and Close` via SHA-256 verification.
+- **Lossless Encoding & EOL Preservation**: Preserves UTF-8, UTF-8 BOM, UTF-16 LE/BE BOM, and legacy GBK/GB18030 files via raw `Buffer` I/O, handles Unicode/space file paths cleanly, and handles `UD`/`DU`/`DD` modify/delete and binary conflicts safely.
+- **Multi-Language Darcula Syntax Highlighting**: Built-in CodeMirror 6 highlighting for Vue, JS/JSX, TS/TSX, HTML, CSS/SCSS/Less, JSON, Markdown, XML, YAML, Python, Java, Go, Rust, and SQL.
+
+---
+
+## Installation
+
+### Option 1: Install from `.vsix` via CLI (Recommended)
+
+Download the latest `antigravity-git-merge-*.vsix` from [Releases](https://github.com/icjking/antigravity-git-merge/releases) (or build from source below), then install it into your preferred VS Code-compatible IDE:
+
+```bash
+# Antigravity IDE (macOS)
+"/Applications/Antigravity IDE.app/Contents/Resources/app/bin/antigravity-ide" --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Visual Studio Code
+code --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Cursor
+cursor --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Windsurf
+windsurf --install-extension antigravity-git-merge-0.1.0.vsix
+```
+
+### Option 2: Install from `.vsix` via IDE UI (Works in Any VS Code-Compatible IDE)
+
+1. Open the **Extensions** sidebar (`Cmd+Shift+X` / `Ctrl+Shift+X`).
+2. Click the **`...`** (Views and More Actions) menu at the top right.
+3. Choose **Install from VSIX...** and select `antigravity-git-merge-0.1.0.vsix`.
+4. Reload the window (`Cmd+Shift+P` / `Ctrl+Shift+P` → `Developer: Reload Window`).
+
+---
+
+## Usage & Shortcuts
+
+### How to Open
+- **Auto-Detection**: When a repository enters a conflict state, a **`N Conflicts`** badge appears on the bottom-left status bar along with a single non-intrusive toast notification.
+- **Source Control (SCM)**: Click the merge icon in the SCM view title bar, or right-click any conflicted file → `Resolve with WebStorm-Style Merge` / `Accept Yours` / `Accept Theirs`.
+- **Editor Title Bar**: When viewing a conflicted file, click the merge icon in the top-right editor toolbar.
+- **Command Palette**: Run `Antigravity Git Merge: Open Conflicts` or `Antigravity Git Merge: Resolve with WebStorm-Style Merge`.
+
+### Keyboard Shortcuts (Inside Merge Revisions)
+
+| Shortcut | Action |
+| :--- | :--- |
+| `F7` / `Alt + ↓` | Next Change |
+| `Shift + F7` / `Alt + ↑` | Previous Change |
+| `Alt + Shift + ↓` | Next Conflict |
+| `Alt + Shift + ↑` | Previous Conflict |
+| `Cmd/Ctrl + Z` | Undo (hunk actions & manual edits) |
+| `Cmd/Ctrl + Shift + Z` / `Ctrl + Y` | Redo |
+| `Cmd/Ctrl + S` | Save merge draft |
+| `Cmd/Ctrl + F` | Find in active pane |
+
+### Settings
+
+- `antigravityGitMerge.autoAdvanceNextConflict` (default: `false`): Automatically open the next unresolved conflict file after clicking **Apply Changes**.
+
+---
+
+## Development & Building from Source
+
+Requires **Node.js >= 20** and **Git**.
+
+```bash
+git clone https://github.com/icjking/antigravity-git-merge.git
+cd antigravity-git-merge
+npm install
+
+# Run unit & real-Git integration tests
+npm test
+
+# Type-check both Extension Host & Webview
+npm run typecheck
+
+# Build production bundles (dist/extension.js & dist/webview/)
+npm run build
+
+# Package offline .vsix
+npm run package
+```
+
+---
+
+## License
+
+[MIT](./LICENSE) © icjking

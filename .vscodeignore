@@ -1,0 +1,13 @@
+.git/**
+.gitignore
+.superpowers/**
+docs/**
+src/**
+tests/**
+node_modules/**
+tsconfig*.json
+esbuild.extension.mjs
+vite.webview.config.ts
+vitest.config.ts
+*.vsix
+.DS_Store
