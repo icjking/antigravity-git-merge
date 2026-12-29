@@ -4,7 +4,7 @@
 
 # Antigravity Git Merge
 
-**为 Antigravity IDE、VS Code、Cursor、Windsurf 及所有 VS Code 衍生编辑器打造的 WebStorm / JetBrains 风格三栏 Git 冲突合并插件。**
+**为 Antigravity IDE、VS Code、Cursor、Windsurf、Kiro、Trae、Qoder 及所有 VS Code 内核 AI IDE 打造的 WebStorm / JetBrains 风格三栏 Git 冲突合并插件。**
 
 [English](./README.md) | 简体中文
 
@@ -18,16 +18,19 @@
 
 ## 适用编辑器（所有 VS Code 类型 IDE 通用）
 
-本插件基于标准 VS Code Extension API（`engines.vscode: ^1.90.0`）开发，**不仅限于 Antigravity IDE，所有基于 VS Code 内核的编辑器均可直接安装使用**：
+本插件基于标准 VS Code Extension API（`engines.vscode: ^1.90.0`）开发，**不仅限于 Antigravity IDE，所有基于 VS Code 内核的主流 AI IDE 与衍生编辑器均可直接安装使用**：
 
-- **Antigravity IDE**
-- **Visual Studio Code（VS Code）**
-- **Cursor**
-- **Windsurf**
-- **Trae**
-- **VSCodium / Code - OSS / Gitpod / code-server**
+| 分类 | 已适配 / 兼容编辑器 |
+| :--- | :--- |
+| **主流 AI 原生 IDE（VS Code 内核）** | **Antigravity IDE**（Google）、**Cursor**、**Windsurf**、**Kiro**（AWS）、**Trae / Trae CN**（字节跳动）、**Qoder / Qoder CN IDE**（阿里巴巴）、**CodeBuddy IDE**（腾讯云）、**Comate AI IDE**（百度文心快码）、**Void**、**PearAI** |
+| **标准与开源 VS Code** | **Visual Studio Code（VS Code）**、**VS Code Insiders**、**VSCodium**、**Code - OSS**、**Positron** |
+| **云端 / 浏览器 VS Code IDE** | **GitHub Codespaces**、**Gitpod**、**code-server**、**Eclipse Theia** |
 
-> 打包后的 `.vsix` 仅约 **600 KB**，100% 离线自包含（零外部 CDN 脚本与字体依赖），在企业内网和受限网络环境下也可稳定运行。
+> **与 AI Agent 协同使用**：如果你是在 VS Code、Cursor 等上述编辑器内配合 **OpenCode 扩展/终端**、**Claude Code**、**Cline**、**Roo Code** 或 **GitHub Copilot** 编码，完全可以在同一编辑器内无缝使用本插件解决 Git 冲突。
+>
+> **不直接适用（非 VS Code 内核）**：独立运行的 **OpenCode（终端 TUI / 独立 Desktop App）**、**Claude Code CLI**、**Zed** 以及 **JetBrains 全家桶**（WebStorm / IntelliJ IDEA 等本身已自带原生同款三栏合并器）不具备 VS Code 扩展宿主，无法直接安装 `.vsix` 插件。
+>
+> **100% 纯离线**：打包后的 `.vsix` 仅约 **600 KB**，零外部 CDN 脚本与字体依赖，在企业内网和受限网络环境下也可稳定运行。
 
 ---
 
@@ -84,7 +87,17 @@ cursor --install-extension antigravity-git-merge-0.1.0.vsix
 
 # Windsurf
 windsurf --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Kiro (AWS) / Trae (字节跳动)
+kiro --install-extension antigravity-git-merge-0.1.0.vsix
+trae --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Qoder / Qoder CN IDE (macOS)
+"/Applications/Qoder.app/Contents/Resources/app/bin/qoder" --install-extension antigravity-git-merge-0.1.0.vsix
+"/Applications/Qoder CN IDE.app/Contents/Resources/app/bin/qodercn" --install-extension antigravity-git-merge-0.1.0.vsix
 ```
+
+> **Qoder / CodeBuddy / Comate 等第三方镜像商店提示**：部分使用自有扩展镜像源的编辑器（如 Qoder CN 默认使用阿里云灵码镜像源）可能无法即时搜到刚上架 Open VSX 的新插件。使用上方命令行，或通过下方「方式二：**从 VSIX 安装...**」直接导入本地 `.vsix` 包，可在包括 CodeBuddy IDE、Comate AI IDE、Void、PearAI 在内的所有 VS Code 内核编辑器中即装即用。
 
 ### 方式二：在任意 VS Code 类型 IDE 界面内图形化安装
 

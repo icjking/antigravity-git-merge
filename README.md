@@ -4,7 +4,7 @@
 
 # Antigravity Git Merge
 
-**WebStorm / JetBrains-style 3-way Git merge conflict resolver for Antigravity IDE, VS Code, Cursor, Windsurf, and all VS Code-compatible editors.**
+**WebStorm / JetBrains-style 3-way Git merge conflict resolver for Antigravity IDE, VS Code, Cursor, Windsurf, Kiro, Trae, Qoder, and all VS Code-compatible AI IDEs.**
 
 English | [简体中文](./README.zh-CN.md)
 
@@ -18,16 +18,19 @@ English | [简体中文](./README.zh-CN.md)
 
 ## Compatible Editors (All VS Code-Based IDEs)
 
-Built on the standard VS Code Extension API (`engines.vscode: ^1.90.0`), **Antigravity Git Merge** works seamlessly across **all VS Code-compatible editors and forks**, including:
+Built on the standard VS Code Extension API (`engines.vscode: ^1.90.0`), **Antigravity Git Merge** works seamlessly across **all VS Code-compatible editors and AI-native VS Code forks**:
 
-- **Antigravity IDE**
-- **Visual Studio Code (VS Code)**
-- **Cursor**
-- **Windsurf**
-- **Trae**
-- **VSCodium / Code - OSS / Gitpod / code-server**
+| Category | Supported Editors / IDEs |
+| :--- | :--- |
+| **AI-Native VS Code IDEs** | **Antigravity IDE** (Google), **Cursor**, **Windsurf**, **Kiro** (AWS), **Trae / Trae CN** (ByteDance), **Qoder / Qoder CN IDE** (Alibaba), **CodeBuddy IDE** (Tencent), **Comate AI IDE** (Baidu), **Void**, **PearAI** |
+| **Standard & Open-Source VS Code** | **Visual Studio Code (VS Code)**, **VS Code Insiders**, **VSCodium**, **Code - OSS**, **Positron** |
+| **Cloud / Browser VS Code IDEs** | **GitHub Codespaces**, **Gitpod**, **code-server**, **Eclipse Theia** |
 
-> No external runtime dependencies, no CDN requests — the packaged `.vsix` (~600 KB) is 100% self-contained and works in air-gapped or enterprise intranet environments.
+> **Works alongside AI Agent extensions & CLIs**: If you use **OpenCode**, **Claude Code**, **Cline**, **Roo Code**, or **GitHub Copilot** inside VS Code or any VS Code-based IDE above, this extension runs side-by-side in the same editor to resolve Git conflicts.
+>
+> **Not applicable (non-VS Code host)**: Standalone non-VS Code apps — such as **OpenCode Desktop / TUI**, **Claude Code CLI**, **Zed**, and **JetBrains IDEs** (WebStorm / IntelliJ IDEA already ship with the native 3-way merge tool) — do not run `.vsix` extensions directly.
+>
+> **100% Offline**: No external runtime dependencies, no CDN requests — the packaged `.vsix` (~600 KB) is completely self-contained and works in air-gapped or enterprise intranet environments.
 
 ---
 
@@ -84,7 +87,17 @@ cursor --install-extension antigravity-git-merge-0.1.0.vsix
 
 # Windsurf
 windsurf --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Kiro (AWS) / Trae (ByteDance)
+kiro --install-extension antigravity-git-merge-0.1.0.vsix
+trae --install-extension antigravity-git-merge-0.1.0.vsix
+
+# Qoder / Qoder CN IDE (macOS)
+"/Applications/Qoder.app/Contents/Resources/app/bin/qoder" --install-extension antigravity-git-merge-0.1.0.vsix
+"/Applications/Qoder CN IDE.app/Contents/Resources/app/bin/qodercn" --install-extension antigravity-git-merge-0.1.0.vsix
 ```
+
+> **Note for Qoder / CodeBuddy / Comate & custom marketplace forks**: Editors that use third-party extension marketplace mirrors (for example, Qoder CN's default Alibaba Lingma mirror) may not immediately index newly published Open VSX extensions. Installing directly from the offline `.vsix` package via CLI or **Install from VSIX...** (Option 2 below) works immediately across all VS Code-based IDEs (including CodeBuddy IDE, Comate AI IDE, Void, PearAI, etc.) without waiting for mirror sync.
 
 ### Option 2: Install from `.vsix` via IDE UI (Works in Any VS Code-Compatible IDE)
 
