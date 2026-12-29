@@ -1,8 +1,8 @@
 {
   "name": "antigravity-git-merge",
   "displayName": "Antigravity Git Merge",
-  "description": "WebStorm-style 3-way Git merge conflict resolver for Antigravity IDE, VS Code, Cursor, Windsurf, and all VS Code-compatible editors.",
-  "version": "0.1.0",
+  "description": "WebStorm-style 3-way Git merge conflict resolver for Antigravity IDE, VS Code, Cursor, Windsurf, Kiro, Trae, Qoder, and all VS Code-compatible AI IDEs.",
+  "version": "0.1.1",
   "publisher": "icjking",
   "icon": "resources/icon.png",
   "license": "MIT",
@@ -31,7 +31,12 @@
     "antigravity",
     "vscode",
     "cursor",
-    "windsurf"
+    "windsurf",
+    "kiro",
+    "trae",
+    "qoder",
+    "codebuddy",
+    "comate"
   ],
   "activationEvents": [
     "onStartupFinished"
@@ -119,7 +124,7 @@
     "build": "npm run build:extension && npm run build:webview",
     "typecheck": "tsc -p tsconfig.extension.json --noEmit && tsc -p tsconfig.webview.json --noEmit",
     "test": "vitest run",
-    "package": "npm run build && npx vsce package --no-dependencies -o ../antigravity-git-merge-0.1.0.vsix"
+    "package": "npm run build && npx vsce package --no-dependencies -o .."
   },
   "dependencies": {
     "@codemirror/commands": "^6.8.1",

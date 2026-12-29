@@ -8,6 +8,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
+[![Open VSX Version](https://img.shields.io/open-vsx/v/icjking/antigravity-git-merge?color=a60ee5&label=Open%20VSX)](https://open-vsx.org/extension/icjking/antigravity-git-merge)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3574F0.svg)](./LICENSE)
 [![VS Code Engine](https://img.shields.io/badge/VS%20Code%20Engine-%5E1.90.0-blue.svg)](https://code.visualstudio.com/)
 [![Offline VSIX](https://img.shields.io/badge/Package-100%25%20Offline%20VSIX-57965c.svg)](https://github.com/icjking/antigravity-git-merge)
@@ -71,57 +72,68 @@ Side-by-side **Left (`Yours`) — Center (`Result`, editable) — Right (`Theirs
 
 ## Installation
 
-### Option 1: Install from `.vsix` via CLI (Recommended)
+### Option 1: Install from Open VSX Registry (Easiest)
 
-Download the latest `antigravity-git-merge-*.vsix` from [Releases](https://github.com/icjking/antigravity-git-merge/releases) (or build from source below), then install it into your preferred VS Code-compatible IDE:
+Available directly on the [Open VSX Registry](https://open-vsx.org/extension/icjking/antigravity-git-merge) for **Antigravity IDE, Cursor, Windsurf, Kiro, Trae, VSCodium**, and other Open VSX-backed editors:
+
+1. Open the **Extensions** sidebar (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+2. Search for **`Antigravity Git Merge`** (or **`icjking.antigravity-git-merge`**) and click **Install**.
+3. Or open Quick Open (`Ctrl+P` / `Cmd+P`) and run:
+   ```text
+   ext install icjking.antigravity-git-merge
+   ```
+
+### Option 2: Install Offline `.vsix` via CLI (Recommended for VS Code / Qoder / Intranet)
+
+Download the latest `antigravity-git-merge-*.vsix` from [GitHub Releases](https://github.com/icjking/antigravity-git-merge/releases) or [Open VSX](https://open-vsx.org/extension/icjking/antigravity-git-merge) (or build from source below), then install it into your preferred VS Code-compatible IDE:
 
 #### macOS / Linux
 
 ```bash
 # Antigravity IDE (macOS)
-"/Applications/Antigravity IDE.app/Contents/Resources/app/bin/antigravity-ide" --install-extension antigravity-git-merge-0.1.0.vsix
+"/Applications/Antigravity IDE.app/Contents/Resources/app/bin/antigravity-ide" --install-extension antigravity-git-merge-0.1.1.vsix
 
 # Visual Studio Code / Cursor / Windsurf / Kiro / Trae
-code --install-extension antigravity-git-merge-0.1.0.vsix
-cursor --install-extension antigravity-git-merge-0.1.0.vsix
-windsurf --install-extension antigravity-git-merge-0.1.0.vsix
-kiro --install-extension antigravity-git-merge-0.1.0.vsix
-trae --install-extension antigravity-git-merge-0.1.0.vsix
+code --install-extension antigravity-git-merge-0.1.1.vsix
+cursor --install-extension antigravity-git-merge-0.1.1.vsix
+windsurf --install-extension antigravity-git-merge-0.1.1.vsix
+kiro --install-extension antigravity-git-merge-0.1.1.vsix
+trae --install-extension antigravity-git-merge-0.1.1.vsix
 
 # Qoder / Qoder CN IDE (macOS)
-"/Applications/Qoder.app/Contents/Resources/app/bin/qoder" --install-extension antigravity-git-merge-0.1.0.vsix
-"/Applications/Qoder CN IDE.app/Contents/Resources/app/bin/qodercn" --install-extension antigravity-git-merge-0.1.0.vsix
+"/Applications/Qoder.app/Contents/Resources/app/bin/qoder" --install-extension antigravity-git-merge-0.1.1.vsix
+"/Applications/Qoder CN IDE.app/Contents/Resources/app/bin/qodercn" --install-extension antigravity-git-merge-0.1.1.vsix
 ```
 
 #### Windows (PowerShell / CMD)
 
-Open **PowerShell** (or **Command Prompt**) in the folder containing `antigravity-git-merge-0.1.0.vsix`:
+Open **PowerShell** (or **Command Prompt**) in the folder containing `antigravity-git-merge-0.1.1.vsix`:
 
 ```powershell
 # Visual Studio Code / Cursor / Windsurf / Kiro / Trae (when CLI is in PATH)
-code --install-extension .\antigravity-git-merge-0.1.0.vsix
-cursor --install-extension .\antigravity-git-merge-0.1.0.vsix
-windsurf --install-extension .\antigravity-git-merge-0.1.0.vsix
-kiro --install-extension .\antigravity-git-merge-0.1.0.vsix
-trae --install-extension .\antigravity-git-merge-0.1.0.vsix
+code --install-extension .\antigravity-git-merge-0.1.1.vsix
+cursor --install-extension .\antigravity-git-merge-0.1.1.vsix
+windsurf --install-extension .\antigravity-git-merge-0.1.1.vsix
+kiro --install-extension .\antigravity-git-merge-0.1.1.vsix
+trae --install-extension .\antigravity-git-merge-0.1.1.vsix
 
 # Antigravity IDE (PowerShell — if CLI is not in PATH, invoke the bin\*.cmd launcher directly)
-& "$env:LOCALAPPDATA\Programs\Antigravity IDE\bin\antigravity-ide.cmd" --install-extension .\antigravity-git-merge-0.1.0.vsix
+& "$env:LOCALAPPDATA\Programs\Antigravity IDE\bin\antigravity-ide.cmd" --install-extension .\antigravity-git-merge-0.1.1.vsix
 
 # Qoder / Qoder CN IDE (PowerShell — adjust path if installed to a custom directory)
-qoder --install-extension .\antigravity-git-merge-0.1.0.vsix
-& "$env:LOCALAPPDATA\Programs\Qoder\bin\qoder.cmd" --install-extension .\antigravity-git-merge-0.1.0.vsix
-& "$env:LOCALAPPDATA\Programs\Qoder CN IDE\bin\qodercn.cmd" --install-extension .\antigravity-git-merge-0.1.0.vsix
+qoder --install-extension .\antigravity-git-merge-0.1.1.vsix
+& "$env:LOCALAPPDATA\Programs\Qoder\bin\qoder.cmd" --install-extension .\antigravity-git-merge-0.1.1.vsix
+& "$env:LOCALAPPDATA\Programs\Qoder CN IDE\bin\qodercn.cmd" --install-extension .\antigravity-git-merge-0.1.1.vsix
 ```
 
-> **Windows CMD tip**: In `cmd.exe`, omit the leading `& ` and replace `$env:LOCALAPPDATA` with `%LOCALAPPDATA%` (e.g. `"%LOCALAPPDATA%\Programs\Antigravity IDE\bin\antigravity-ide.cmd" --install-extension antigravity-git-merge-0.1.0.vsix`). If you installed an IDE to a custom folder (e.g. `D:\...`), locate `<IDE Install Dir>\bin\*.cmd` or simply use **Option 2** below.
+> **Windows CMD tip**: In `cmd.exe`, omit the leading `& ` and replace `$env:LOCALAPPDATA` with `%LOCALAPPDATA%` (e.g. `"%LOCALAPPDATA%\Programs\Antigravity IDE\bin\antigravity-ide.cmd" --install-extension antigravity-git-merge-0.1.1.vsix`). If you installed an IDE to a custom folder (e.g. `D:\...`), locate `<IDE Install Dir>\bin\*.cmd` or simply use **Option 3** below.
 >
-> **Note for Qoder / CodeBuddy / Comate & custom marketplace forks**: Editors that use third-party extension marketplace mirrors (for example, Qoder CN's default Alibaba Lingma mirror) may not immediately index newly published Open VSX extensions. Installing directly from the offline `.vsix` package via CLI or **Install from VSIX...** (Option 2 below) works immediately across all VS Code-based IDEs (including CodeBuddy IDE, Comate AI IDE, Void, PearAI, etc.) without waiting for mirror sync.
+> **Note for Qoder / CodeBuddy / Comate & custom marketplace forks**: Editors that use third-party extension marketplace mirrors (for example, Qoder CN's default Alibaba Lingma mirror) may not immediately index newly published Open VSX extensions. Installing directly from the offline `.vsix` package via CLI or **Install from VSIX...** (Option 3 below) works immediately across all VS Code-based IDEs (including CodeBuddy IDE, Comate AI IDE, Void, PearAI, etc.) without waiting for mirror sync.
 
-### Option 2: Install from `.vsix` via IDE UI (Windows / macOS / Linux Universal)
+### Option 3: Install from `.vsix` via IDE UI (Windows / macOS / Linux Universal)
 
 1. Open the **Extensions** sidebar (`Ctrl+Shift+X` on Windows/Linux, `Cmd+Shift+X` on macOS).
-2. Click the **`...`** (Views and More Actions) menu at the top right, choose **Install from VSIX...**, and select `antigravity-git-merge-0.1.0.vsix` (or simply **drag and drop** the `.vsix` file into the Extensions sidebar).
+2. Click the **`...`** (Views and More Actions) menu at the top right, choose **Install from VSIX...**, and select `antigravity-git-merge-0.1.1.vsix` (or simply **drag and drop** the `.vsix` file into the Extensions sidebar).
 3. Reload the window (`Ctrl+Shift+P` / `Cmd+Shift+P` → `Developer: Reload Window`).
 
 ---
