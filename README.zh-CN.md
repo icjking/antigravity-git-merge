@@ -73,22 +73,18 @@
 
 ### 方式一：命令行安装 `.vsix`（推荐）
 
-从 [Releases](https://github.com/icjking/antigravity-git-merge/releases) 下载最新的 `antigravity-git-merge-*.vsix`（或按下方说明从源码构建），按你使用的编辑器执行对应命令即可：
+从 [Releases](https://github.com/icjking/antigravity-git-merge/releases) 下载最新的 `antigravity-git-merge-*.vsix`（或按下方说明从源码构建），按你的操作系统与编辑器执行对应命令：
+
+#### macOS / Linux
 
 ```bash
 # Antigravity IDE (macOS)
 "/Applications/Antigravity IDE.app/Contents/Resources/app/bin/antigravity-ide" --install-extension antigravity-git-merge-0.1.0.vsix
 
-# Visual Studio Code
+# Visual Studio Code / Cursor / Windsurf / Kiro / Trae
 code --install-extension antigravity-git-merge-0.1.0.vsix
-
-# Cursor
 cursor --install-extension antigravity-git-merge-0.1.0.vsix
-
-# Windsurf
 windsurf --install-extension antigravity-git-merge-0.1.0.vsix
-
-# Kiro (AWS) / Trae (字节跳动)
 kiro --install-extension antigravity-git-merge-0.1.0.vsix
 trae --install-extension antigravity-git-merge-0.1.0.vsix
 
@@ -97,14 +93,36 @@ trae --install-extension antigravity-git-merge-0.1.0.vsix
 "/Applications/Qoder CN IDE.app/Contents/Resources/app/bin/qodercn" --install-extension antigravity-git-merge-0.1.0.vsix
 ```
 
+#### Windows（PowerShell / CMD）
+
+在 `antigravity-git-merge-0.1.0.vsix` 所在目录打开 **PowerShell**（或 **命令提示符 CMD**）：
+
+```powershell
+# Visual Studio Code / Cursor / Windsurf / Kiro / Trae（已配置环境变量 PATH 时）
+code --install-extension .\antigravity-git-merge-0.1.0.vsix
+cursor --install-extension .\antigravity-git-merge-0.1.0.vsix
+windsurf --install-extension .\antigravity-git-merge-0.1.0.vsix
+kiro --install-extension .\antigravity-git-merge-0.1.0.vsix
+trae --install-extension .\antigravity-git-merge-0.1.0.vsix
+
+# Antigravity IDE（PowerShell：未加入 PATH 时可直接调用安装目录下的 bin\*.cmd）
+& "$env:LOCALAPPDATA\Programs\Antigravity IDE\bin\antigravity-ide.cmd" --install-extension .\antigravity-git-merge-0.1.0.vsix
+
+# Qoder / Qoder CN IDE（PowerShell：如自定义了安装目录请替换为实际路径）
+qoder --install-extension .\antigravity-git-merge-0.1.0.vsix
+& "$env:LOCALAPPDATA\Programs\Qoder\bin\qoder.cmd" --install-extension .\antigravity-git-merge-0.1.0.vsix
+& "$env:LOCALAPPDATA\Programs\Qoder CN IDE\bin\qodercn.cmd" --install-extension .\antigravity-git-merge-0.1.0.vsix
+```
+
+> **Windows CMD 提示**：在 `cmd.exe` 中去掉行首 `& ` 并将 `$env:LOCALAPPDATA` 改为 `%LOCALAPPDATA%` 即可（例如 `"%LOCALAPPDATA%\Programs\Antigravity IDE\bin\antigravity-ide.cmd" --install-extension antigravity-git-merge-0.1.0.vsix`）。如果 IDE 安装在自定义盘符（如 `D:\...`），可调用 `<IDE安装目录>\bin\*.cmd` 或直接使用下方 **方式二**。
+>
 > **Qoder / CodeBuddy / Comate 等第三方镜像商店提示**：部分使用自有扩展镜像源的编辑器（如 Qoder CN 默认使用阿里云灵码镜像源）可能无法即时搜到刚上架 Open VSX 的新插件。使用上方命令行，或通过下方「方式二：**从 VSIX 安装...**」直接导入本地 `.vsix` 包，可在包括 CodeBuddy IDE、Comate AI IDE、Void、PearAI 在内的所有 VS Code 内核编辑器中即装即用。
 
-### 方式二：在任意 VS Code 类型 IDE 界面内图形化安装
+### 方式二：在任意 VS Code 类型 IDE 界面内图形化安装（Windows / macOS / Linux 通用）
 
-1. 打开左侧 **扩展（Extensions）** 面板（`Cmd+Shift+X` / `Ctrl+Shift+X`）。
-2. 点击扩展面板右上角的 **`...`**（视图和更多操作）菜单。
-3. 选择 **从 VSIX 安装...（Install from VSIX...）**，选中 `antigravity-git-merge-0.1.0.vsix`。
-4. 按 `Cmd+Shift+P` / `Ctrl+Shift+P` 输入 **`Reload Window`（重新加载窗口）** 完成加载。
+1. 打开左侧 **扩展（Extensions）** 面板（Windows/Linux：`Ctrl+Shift+X`，macOS：`Cmd+Shift+X`）。
+2. 点击扩展面板右上角的 **`...`**（视图和更多操作）菜单，选择 **从 VSIX 安装...（Install from VSIX...）** 并选中 `antigravity-git-merge-0.1.0.vsix`（也可直接将 `.vsix` 文件**拖拽**进扩展面板）。
+3. 按 `Ctrl+Shift+P` / `Cmd+Shift+P` 输入 **`Reload Window`（重新加载窗口）** 完成加载。
 
 ---
 
